@@ -5,24 +5,24 @@ This file is intentionally excluded from the npm tarball (`files` in
 
 ## 1. Create the private staging repository
 
-The GitHub repository must stay **private** until Komer explicitly decides
-to flip it public.
+The GitHub repository must stay **private** until the maintainer explicitly
+decides to flip it public.
 
 ```bash
-gh repo create Banana-Navy/banana-navy-autobridge-vat-margin \
+gh repo create <ORG>/<STAGING-REPO-NAME> \
   --private --source . --remote origin --push
 ```
 
-Nothing else is pushed from the build agent: `root` publishes.
+Nothing else is pushed from the build agent: the maintainer publishes.
 
 ## 2. Before making it public
 
 - [ ] `npm test` green, `npm run build` green, `npm pack --dry-run` contains only
       `dist/`, the three README files and `LICENSE`.
 - [ ] `LICENSE` still says `Copyright (c) 2026 Alteratio SRL`.
-- [ ] No occurrence of `karafarukomer`, `*.workers.dev`, `Banana Navy` in the
-      published files (the org name lives only in this internal file and in the
-      repository URL configured by hand).
+- [ ] Run the internal brand/secret hygiene scan across all tracked files
+      (zero forbidden personal identifiers, staging domains, or internal
+      agency names).
 - [ ] No em dash (U+2014) or en dash (U+2013) anywhere.
 - [ ] The three calculator links still return HTTP 200.
 - [ ] Repository description: "Pure BE/NL used-car VAT margin formulas, MIT."
@@ -30,7 +30,7 @@ Nothing else is pushed from the build agent: `root` publishes.
 ## 3. Flip to public and tag
 
 ```bash
-gh repo edit Banana-Navy/banana-navy-autobridge-vat-margin --visibility public
+gh repo edit <ORG>/<STAGING-REPO-NAME> --visibility public
 git tag v0.1.0 && git push origin v0.1.0
 ```
 

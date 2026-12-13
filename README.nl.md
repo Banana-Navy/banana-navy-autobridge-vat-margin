@@ -1,7 +1,7 @@
 # be-nl-used-car-vat-margin
 
 Zuivere formules zonder afhankelijkheden voor de btw op tweedehandswagens
-in Belgie en Nederland: margeregeling (21/121), normale btw (21 %),
+in België en Nederland: margeregeling (21/121), normale btw (21 %),
 Nederlandse Rest-BPM, waarschuwing voor een intra-EU nieuwe wagen en de
 maximale aankoopprijs voor een gewenste nettomarge. TypeScript-bron, ESM-
 en CommonJS-build, geen runtime-afhankelijkheden, meer dan 30 unittests.
@@ -175,4 +175,4 @@ voertuig. Overleg met uw accountant.
 ## Licentie
 
 MIT, Copyright (c) 2026 Alteratio SRL (KBO BE 0745.680.669, Aiseau,
-Belgie).
+België).

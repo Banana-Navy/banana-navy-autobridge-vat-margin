@@ -136,6 +136,7 @@ describe("NL Rest-BPM", () => {
     expect(r.restBpm).toBe(1000);
     expect(r.vatDue).toBeCloseTo(850.4132, 4);
     expect(r.netMargin).toBeCloseTo(1599.5868, 4);
+    expect(r.netMarginPct).toBeCloseTo((1599.5868 / 16900) * 100, 4);
     expect(r.roiPct).toBeCloseTo((1599.5868 / 14450) * 100, 4);
   });
 
