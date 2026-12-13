@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Smoke test the built ESM and CJS entry points
+        run: |
+          node --input-type=module -e "
+            import { computeDealerMargin, DEFAULT_COSTS } from './dist/esm/index.js';
+            const r = computeDealerMargin({ country: 'BE', vatScheme: 'margin', purchasePrice: 12000, resalePriceTtc: 15900, costs: DEFAULT_COSTS });
+            if (Math.abs(r.netMargin - 1773.1405) > 0.001) throw new Error('ESM build mismatch: ' + r.netMargin);
+          "
+          node -e "
+            const { computeDealerMargin, DEFAULT_COSTS } = require('./dist/cjs/index.js');
+            const r = computeDealerMargin({ country: 'BE', vatScheme: 'margin', purchasePrice: 12000, resalePriceTtc: 15900, costs: DEFAULT_COSTS });
+            if (Math.abs(r.netMargin - 1773.1405) > 0.001) throw new Error('CJS build mismatch: ' + r.netMargin);
+          "

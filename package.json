@@ -1,0 +1,51 @@
+{
+  "name": "be-nl-used-car-vat-margin",
+  "version": "0.1.0",
+  "description": "Pure formulas for Belgian and Dutch used-car VAT margin, standard VAT, Rest-BPM and maximum auction bid.",
+  "license": "MIT",
+  "author": "Alteratio SRL",
+  "keywords": [
+    "vat",
+    "margin-scheme",
+    "margeregeling",
+    "used-cars",
+    "belgium",
+    "netherlands",
+    "bpm",
+    "automotive"
+  ],
+  "homepage": "https://autobridge.be/en/used-car-margin-vat-calculator/",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.fr.md",
+    "README.nl.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node scripts/write-cjs-package.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
